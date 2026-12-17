@@ -1,0 +1,56 @@
+如何把这些文件上传到 GitHub 仓库（照着做，不用命令行）
+
+目标仓库：https://github.com/louis073161/depression-risk-calc
+
+════════════════════════════════════════════
+第 1 步：打开仓库
+════════════════════════════════════════════
+在浏览器打开：https://github.com/louis073161/depression-risk-calc
+（如果没登录，先点右上角 Sign in 登录）
+
+════════════════════════════════════════════
+第 2 步：一次性上传所有文件
+════════════════════════════════════════════
+1. 在仓库页面点右上角绿色按钮旁边的 "Add file" → "Upload files"
+2. 打开本机文件夹：
+   F:\Desktop\投稿中的论文\23-4公共数据库\output\20261211-crosscohort-model\github_release\
+3. 把里面所有文件（README.md、LICENSE.txt、model_parameters.json、
+   performance.csv、shap_importance.csv、pain_subgroup.csv、
+   TRIPOD_AI_checklist.md，以及 code 文件夹）全部选中，拖进网页上传区
+4. 网页会提示 README.md 已存在 —— 没关系，允许覆盖（勾选覆盖选项），
+   这样仓库首页就会显示我们写好的项目说明，而不是原来的空壳
+5. Commit message 填：Add model parameters, code and documentation
+6. 选 "Commit directly to the main branch"
+7. 点绿色 "Commit changes"
+
+注意：UPLOAD_GUIDE.txt 这份说明本身可以不上传，留给自己看即可。
+
+════════════════════════════════════════════
+第 3 步：确认没传错
+════════════════════════════════════════════
+上传后仓库里应该有：
+  - index.html          （之前已上传，计算器主页）
+  - README.md           （本次更新，项目说明）
+  - LICENSE.txt
+  - model_parameters.json
+  - performance.csv
+  - shap_importance.csv
+  - pain_subgroup.csv
+  - TRIPOD_AI_checklist.md
+  - code/               （文件夹，含 3 个 .py 脚本）
+
+绝对不要上传的东西（含病人个体数据，违反数据协议）：
+  - 任何 analytic_*.csv
+  - 原始数据文件夹
+  - 任何带 id 列的文件
+
+════════════════════════════════════════════
+第 4 步：投稿时怎么用
+════════════════════════════════════════════
+- 双盲期刊：只把 index.html 作为 Supplementary 上传投稿系统，
+  正文和封面信都不要写 GitHub 网址（网址里带用户名会暴露身份）
+- 单盲/不匿名期刊：可以在封面信写：
+  "Model code, parameters and an interactive calculator are available at
+   https://github.com/louis073161/depression-risk-calc"
+- 想要正式 DOI：把 github_release 文件夹打包传到 Zenodo（https://zenodo.org），
+  发布后得到 DOI，写进 Data availability 声明
